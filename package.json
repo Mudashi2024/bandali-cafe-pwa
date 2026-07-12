@@ -1,0 +1,23 @@
+{
+  "name": "bandali-cafe-pwa",
+  "version": "1.0.0",
+  "description": "Complete PWA platform for Bandali Cafe & Lounge",
+  "scripts": {
+    "dev": "npm run dev --workspace=frontend & npm run dev --workspace=backend",
+    "build": "npm run build --workspace=frontend && npm run build --workspace=backend",
+    "start": "npm start --workspace=backend"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "keywords": [
+    "cafe",
+    "pwa",
+    "pos",
+    "ordering",
+    "inventory"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
