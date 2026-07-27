@@ -1,23 +1,41 @@
 {
   "name": "bandali-cafe-pwa",
-  "version": "1.0.0",
-  "description": "Complete PWA platform for Bandali Cafe & Lounge",
+  "version": "0.1.0",
+  "description": "Bandali Cafe POS system: PWA frontend + Cloudflare Workers backend",
+  "private": true,
   "scripts": {
-    "dev": "npm run dev --workspace=frontend & npm run dev --workspace=backend",
-    "build": "npm run build --workspace=frontend && npm run build --workspace=backend",
-    "start": "npm start --workspace=backend"
+    "dev": "next dev",
+    "dev:worker": "wrangler dev",
+    "dev:all": "concurrently \"npm run dev\" \"npm run dev:worker\"",
+    "build": "next build",
+    "build:worker": "wrangler build",
+    "start": "next start",
+    "deploy": "npm run build && wrangler deploy",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "db:migrate": "wrangler d1 execute bandali --file ./migrations/001-init.sql",
+    "db:seed": "wrangler d1 execute bandali --file ./migrations/seed.sql"
   },
-  "workspaces": [
-    "frontend",
-    "backend"
-  ],
-  "keywords": [
-    "cafe",
-    "pwa",
-    "pos",
-    "ordering",
-    "inventory"
-  ],
-  "author": "Your Name",
-  "license": "MIT"
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "next": "^14.2.0",
+    "sonner": "^1.7.0",
+    "zustand": "^4.5.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^14.2.0",
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0",
+    "wrangler": "^4.0.0",
+    "@cloudflare/workers-types": "^4.0.0",
+    "concurrently": "^8.2.0"
+  }
 }
